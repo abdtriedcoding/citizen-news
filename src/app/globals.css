@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-system, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+
+  --color-paper: #faf7f1;
+  --color-paper-dark: #141210;
+  --color-ink: #171410;
+  --color-ink-soft: #57534e;
+  --color-accent: #b3261e;
+  --color-accent-dark: #e0655a;
+  --color-line: #e6dfd3;
+  --color-line-dark: #2c2822;
+
+  --animate-ticker: ticker 45s linear infinite;
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-paper text-ink antialiased dark:bg-paper-dark dark:text-stone-100;
+  font-family: var(--font-sans);
+}
+
+/* Subtle paper grain for the light theme (pure CSS, no asset requests). */
+.paper-grain {
+  background-image: radial-gradient(rgba(23, 20, 16, 0.035) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.dark .paper-grain {
+  background-image: radial-gradient(rgba(250, 247, 241, 0.05) 1px, transparent 1px);
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+::selection {
+  background: #b3261e;
+  color: #fff;
+}
+
+/* Thin elegant scrollbars inside the reader */
+.reader-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.reader-scroll::-webkit-scrollbar-thumb {
+  background: rgba(120, 113, 108, 0.5);
+  border-radius: 999px;
+}
